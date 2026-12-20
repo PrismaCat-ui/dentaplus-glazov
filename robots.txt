@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://prismacat-ui.github.io/dentaplus-glazov/sitemap.xml

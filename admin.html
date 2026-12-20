@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' https://textdb.online; frame-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>Админ-панель — Дента+</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241B1D">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/admin-schema.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-app">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="index.html" target="_blank" rel="noopener" title="Открыть сайт">
+        <img src="assets/img/logo.webp" alt="Дента+" width="249" height="100">
+        <span class="admin-brand__sep" aria-hidden="true"></span>
+        <span class="admin-brand__label">Админ-панель</span>
+      </a>
+      <div class="admin-status" id="save-status" data-state="loading" role="status" aria-live="polite">
+        <span class="admin-status__dot" aria-hidden="true"></span>
+        <span id="save-status-text">Загружаем контент…</span>
+      </div>
+      <div class="admin-topbar__actions">
+        <a class="admin-btn admin-btn--ghost admin-btn--hide-sm" href="index.html" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+        <button class="admin-btn admin-btn--ghost" type="button" id="toggle-preview" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Предпросмотр</span>
+        </button>
+        <button class="admin-btn admin-btn--primary" type="button" id="publish-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>
+          <span id="publish-btn-text">Сохранить и опубликовать</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-layout" id="admin-layout">
+      <aside class="admin-sidebar" aria-label="Разделы контента">
+        <nav class="admin-tabs" id="admin-tabs" aria-label="Разделы"></nav>
+        <div class="admin-sidebar__note">
+          <strong>Панель без пароля</strong>
+          <p>Любой, у кого есть ссылка, может изменить и опубликовать контент. Не передавайте ссылку на панель посторонним.</p>
+        </div>
+      </aside>
+
+      <main class="admin-editor" id="admin-editor">
+        <div class="admin-editor__head" id="editor-head"></div>
+        <div class="admin-editor__body" id="editor-body">
+          <div class="admin-loading"><span class="admin-spinner"></span>Загружаем контент…</div>
+        </div>
+      </main>
+
+      <section class="preview-pane" id="preview-pane" aria-label="Предпросмотр сайта">
+        <div class="preview-bar">
+          <div class="preview-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="preview-title">Предпросмотр</div>
+          <div class="preview-tools">
+            <div class="preview-device" role="group" aria-label="Ширина предпросмотра">
+              <button type="button" class="is-active" data-action="preview-device" data-device="desktop">Десктоп</button>
+              <button type="button" data-action="preview-device" data-device="mobile">Смартфон</button>
+            </div>
+            <button type="button" class="preview-icon-btn" data-action="preview-refresh" title="Обновить предпросмотр" aria-label="Обновить предпросмотр">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+            </button>
+            <button type="button" class="preview-icon-btn" data-action="preview-close" title="Закрыть предпросмотр" aria-label="Закрыть предпросмотр">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="preview-frame" id="preview-frame">
+          <iframe id="preview-iframe" title="Предпросмотр сайта" src="about:blank"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <input type="file" id="json-upload" accept="application/json,.json" hidden>
+</body>
+</html>
